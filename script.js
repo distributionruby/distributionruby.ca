@@ -2,6 +2,7 @@
 
 const translations = {
   fr: {
+    shopUrl: "https://boutique.distributionruby.ca",
     shopEyebrow: "Notre boutique en ligne",
     shopBannerAlt: "Bannière de la boutique Distribution Ruby : fournitures de bureau, scolaires et d'art",
     shopSealAlt: "Sceau Ruby approuve",
@@ -87,6 +88,7 @@ const translations = {
     footerText: "© Distribution Ruby — Gatineau (Québec), Canada · NEQ 2282529843",
   },
   en: {
+    shopUrl: "https://boutique.distributionruby.ca/en",
     shopEyebrow: "Our online store",
     shopBannerAlt: "Distribution Ruby store banner: office, school and art supplies",
     shopSealAlt: "Ruby approved seal",
