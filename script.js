@@ -70,6 +70,13 @@ const translations = {
     footerLocation: 'Québec, Canada',
     description: 'Distribution Ruby — sélection et vente au détail de produits en ligne au Canada, principalement sur Amazon.ca.',
     founderStoryThree: "Aujourd'hui, Distribution Ruby est une entreprise en constante évolution : elle vend sur Amazon.ca et dans sa propre boutique en ligne, et de nouvelles marques s'ajoutent régulièrement. Mon objectif : devenir un partenaire de confiance pour les marques et les distributeurs qui veulent faire grandir leurs ventes en ligne, au Canada et, à terme, aux États-Unis.",
+    filmEyebrow: "Notre vidéo de marque",
+    filmTitle: "Fidèle de nature",
+    filmText: "Un petit garçon attend son colis. Ruby, elle, veille dessus jusqu'au bout. C'est notre façon de travailler : prendre soin de ce qu'on nous confie.",
+    filmList: "<li><strong>Fidèle aux marques :</strong> des produits authentiques et des prix respectés.</li><li><strong>Fidèle aux produits :</strong> chacun est analysé avec soin avant d'être mis en vente.</li><li><strong>Fidèle aux clients :</strong> une vente en ligne simple, sérieuse et attentive.</li>",
+    filmAria: "Vidéo de marque de Distribution Ruby, 47 secondes",
+    filmPlay: "Lire la vidéo",
+    filmSrc: "video-fidele-de-nature-fr",
     mascotTitle: "Pourquoi « Ruby » ?",
     mascotText: "Distribution Ruby porte le nom de Ruby, notre goldendoodle. Curieuse, fidèle et pleine d'énergie, elle nous rappelle chaque jour notre façon de travailler : avec soin, honnêteté et dans un esprit de relation durable avec chacune des marques que nous offrons.",
     mascotAlt: "Ruby, la goldendoodle qui a inspiré le nom Distribution Ruby",
@@ -156,6 +163,13 @@ const translations = {
     footerLocation: 'Quebec, Canada',
     description: 'Distribution Ruby — selection and online retail of products in Canada, primarily on Amazon.ca.',
     founderStoryThree: "Today, Distribution Ruby is a constantly evolving business: it sells on Amazon.ca and in its own online store, and new brands are added regularly. My goal: to become a trusted partner for brands and distributors looking to grow their online sales, in Canada and, down the road, in the United States.",
+    filmEyebrow: "Our brand video",
+    filmTitle: "Loyal by nature",
+    filmText: "A little boy is waiting for his parcel. Ruby watches over it all the way. That is how we work: taking care of what we are trusted with.",
+    filmList: "<li><strong>Loyal to brands:</strong> authentic products and respected pricing.</li><li><strong>Loyal to products:</strong> each one is carefully reviewed before we sell it.</li><li><strong>Loyal to customers:</strong> online retail that is simple, professional and attentive.</li>",
+    filmAria: "Distribution Ruby brand video, 47 seconds",
+    filmPlay: "Play the video",
+    filmSrc: "video-loyal-by-nature-en",
     mascotTitle: "Why “Ruby”?",
     mascotText: "Distribution Ruby is named after Ruby, our goldendoodle. Curious, loyal and full of energy, she reminds us every day of how we work: with care, honesty and a commitment to lasting relationships with every brand we carry.",
     mascotAlt: "Ruby, the goldendoodle who inspired the Distribution Ruby name",
@@ -193,6 +207,14 @@ function setLanguage(language) {
   document.querySelectorAll('[data-i18n-href]').forEach((element) => {
     element.setAttribute('href', copy[element.dataset.i18nHref]);
   });
+  const film = document.getElementById('brand-video');
+  if (film && film.getAttribute('src') !== `${copy.filmSrc}.mp4`) {
+    film.pause();
+    film.poster = `${copy.filmSrc}.jpg`;
+    film.src = `${copy.filmSrc}.mp4`;
+    film.parentElement.classList.remove('is-started');
+    film.controls = false;
+  }
   document.querySelector('meta[name="description"]').setAttribute('content', copy.description);
   document.querySelectorAll('.language-button').forEach((button) => {
     const isActive = button.dataset.language === language;
@@ -247,4 +269,12 @@ if (contactForm) {
       contactForm.reset(); status.textContent = t('formOk'); status.className = 'form-status ok';
     } catch (e) { status.textContent = t('formError'); status.className = 'form-status error'; }
   });
+}
+
+const brandFilm = document.getElementById('brand-video');
+if (brandFilm) {
+  const frame = brandFilm.parentElement;
+  brandFilm.controls = false;
+  frame.querySelector('.film-play').addEventListener('click', () => { brandFilm.play(); brandFilm.focus({ preventScroll: true }); });
+  brandFilm.addEventListener('play', () => { frame.classList.add('is-started'); brandFilm.controls = true; });
 }
